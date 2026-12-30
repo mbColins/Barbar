@@ -2,7 +2,8 @@
 
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <!-- Customize your theme here. -->
+        <!-- Matches the app background to avoid a white flash at launch. -->
+        <item name="android:windowBackground">@color/surface</item>
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
     </style>
 
