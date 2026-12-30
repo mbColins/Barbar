@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors, fonts, radius, spacing } from '../theme';
 
@@ -6,6 +7,8 @@ type Props = {
   onPress?: () => void;
   variant?: 'primary' | 'outline';
   disabled?: boolean;
+  icon?: ReactNode;
+  trailingIcon?: ReactNode;
 };
 
 export function Button({
@@ -13,6 +16,8 @@ export function Button({
   onPress,
   variant = 'primary',
   disabled = false,
+  icon,
+  trailingIcon,
 }: Props) {
   const isPrimary = variant === 'primary';
 
@@ -29,9 +34,11 @@ export function Button({
         pressed && (isPrimary ? styles.primaryPressed : styles.outlinePressed),
       ]}
     >
+      {icon}
       <Text style={[styles.label, !isPrimary && styles.outlineLabel]}>
         {label}
       </Text>
+      {trailingIcon}
     </Pressable>
   );
 }
@@ -39,6 +46,8 @@ export function Button({
 const styles = StyleSheet.create({
   base: {
     minHeight: 52,
+    flexDirection: 'row',
+    gap: spacing.sm,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     alignItems: 'center',

@@ -16,13 +16,15 @@ import {
   PASSWORD_RULES,
   type RegistrationForm,
 } from '../auth/validation';
+import { AuthHeader } from '../components/AuthHeader';
 import { Button } from '../components/Button';
+import { Checkbox } from '../components/Checkbox';
 import { COUNTRIES, CountryCodePicker } from '../components/CountryCodePicker';
-import { GoogleIcon, Icon } from '../components/Icon';
-import { Logo } from '../components/Logo';
+import { Icon } from '../components/Icon';
+import { SocialSignIn } from '../components/SocialSignIn';
 import { TextField } from '../components/TextField';
 import type { RootStackParamList } from '../navigation';
-import { colors, fonts, radius, spacing } from '../theme';
+import { colors, fonts, spacing } from '../theme';
 
 const EMPTY_FORM: RegistrationForm = {
   fullName: '',
@@ -84,21 +86,7 @@ export function RegisterScreen({ navigation }: Props) {
           },
         ]}
       >
-        <View style={styles.header}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            onPress={navigation.goBack}
-            style={styles.back}
-          >
-            <Icon name="back" color={colors.onSurface} />
-          </Pressable>
-          <View style={styles.brand}>
-            <Logo size={28} />
-            <Text style={styles.brandName}>BarberBook</Text>
-          </View>
-          <View style={styles.headerSpacer} />
-        </View>
+        <AuthHeader onBack={navigation.goBack} />
 
         <Text style={styles.title} accessibilityRole="header">
           Create Your Account
@@ -179,23 +167,16 @@ export function RegisterScreen({ navigation }: Props) {
           />
 
           <View style={styles.terms}>
-            <Pressable
-              accessibilityRole="checkbox"
-              accessibilityLabel="I agree to the Terms of Service and Privacy Policy"
-              accessibilityState={{ checked: form.acceptedTerms }}
-              onPress={() =>
+            <Checkbox
+              label="I agree to the Terms of Service and Privacy Policy"
+              checked={form.acceptedTerms}
+              onToggle={() =>
                 setForm(current => ({
                   ...current,
                   acceptedTerms: !current.acceptedTerms,
                 }))
               }
-              hitSlop={12}
-              style={[styles.checkbox, form.acceptedTerms && styles.checked]}
-            >
-              {form.acceptedTerms && (
-                <Icon name="check" size={12} color={colors.onPrimary} />
-              )}
-            </Pressable>
+            />
             <Text style={styles.termsText}>
               I agree to the <Text style={styles.link}>Terms of Service</Text>{' '}
               and <Text style={styles.link}>Privacy Policy</Text>.
@@ -213,27 +194,14 @@ export function RegisterScreen({ navigation }: Props) {
           <Text style={styles.signInText}>Already have an account?</Text>
           <Pressable
             accessibilityRole="button"
-            onPress={() => comingSoon('Sign in')}
+            onPress={() => navigation.replace('Login')}
             hitSlop={12}
           >
             <Text style={styles.signInLink}>Sign In</Text>
           </Pressable>
         </View>
 
-        <View style={styles.divider}>
-          <View style={styles.line} />
-          <Text style={styles.or}>OR</Text>
-          <View style={styles.line} />
-        </View>
-
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => comingSoon('Google sign-in')}
-          style={({ pressed }) => [styles.google, pressed && styles.pressed]}
-        >
-          <GoogleIcon />
-          <Text style={styles.googleLabel}>Continue with Google</Text>
-        </Pressable>
+        <SocialSignIn onGoogle={() => comingSoon('Google sign-in')} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -246,34 +214,6 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: spacing.pageMargin,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  back: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.outlineSubtle,
-    backgroundColor: colors.surfaceLow,
-  },
-  headerSpacer: {
-    width: 40,
-  },
-  brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  brandName: {
-    color: colors.onSurface,
-    fontFamily: fonts.displayBold,
-    fontSize: 18,
   },
   title: {
     marginTop: spacing.lg,
@@ -322,20 +262,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
   },
-  checkbox: {
-    width: 18,
-    height: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    borderColor: colors.outline,
-    backgroundColor: colors.surfaceLow,
-  },
-  checked: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
-  },
   termsText: {
     flex: 1,
     color: colors.onSurfaceMuted,
@@ -360,41 +286,6 @@ const styles = StyleSheet.create({
   },
   signInLink: {
     color: colors.primary,
-    fontFamily: fonts.label,
-    fontSize: 14,
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginVertical: spacing.md,
-  },
-  line: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.outlineSubtle,
-  },
-  or: {
-    color: colors.onSurfaceMuted,
-    fontFamily: fonts.body,
-    fontSize: 12,
-  },
-  google: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    minHeight: 52,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.outlineSubtle,
-    backgroundColor: colors.surfaceLow,
-  },
-  pressed: {
-    backgroundColor: colors.surfaceCard,
-  },
-  googleLabel: {
-    color: colors.onSurface,
     fontFamily: fonts.label,
     fontSize: 14,
   },

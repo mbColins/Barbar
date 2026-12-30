@@ -17,6 +17,15 @@ export const PASSWORD_RULES = [
   },
 ];
 
+export const isEmail = (value: string) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+export const isPhone = (value: string) =>
+  /^\+?\d{6,14}$/.test(value.replace(/\s/g, ''));
+
+export const isEmailOrPhone = (value: string) =>
+  isEmail(value) || isPhone(value);
+
 export function getErrors(form: RegistrationForm) {
   const digits = form.phone.replace(/\s/g, '');
 
@@ -40,3 +49,19 @@ export function getErrors(form: RegistrationForm) {
 
 export const isValid = (form: RegistrationForm) =>
   Object.values(getErrors(form)).every(error => error === undefined);
+
+// MM/DD/YYYY, a real calendar day in the past.
+export function isBirthDate(value: string) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if (!match) {
+    return false;
+  }
+  const [, month, day, year] = match.map(Number);
+  const date = new Date(year, month - 1, day);
+  return (
+    year >= 1900 &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day &&
+    date < new Date()
+  );
+}

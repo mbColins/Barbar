@@ -1,4 +1,4 @@
-import { getErrors, isValid } from '../src/auth/validation';
+import { getErrors, isEmailOrPhone, isValid } from '../src/auth/validation';
 
 const valid = {
   fullName: 'Jane Doe',
@@ -24,4 +24,10 @@ test.each([
   const form = { ...valid, [name]: value };
   expect(getErrors(form)[name as keyof typeof valid]).toBeDefined();
   expect(isValid(form)).toBe(false);
+});
+
+test('sign-in accepts an email or a phone number', () => {
+  expect(isEmailOrPhone('jane@example.com')).toBe(true);
+  expect(isEmailOrPhone('+237 6 70 00 00 00')).toBe(true);
+  expect(isEmailOrPhone('jane')).toBe(false);
 });

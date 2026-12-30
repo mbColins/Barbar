@@ -49,7 +49,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
 
 export function OnboardingScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
-  // The sign-in screen doesn't exist yet, so that action still goes Home.
   const goHome = () => navigation.replace('Home');
   const { width } = useWindowDimensions();
   const [page, setPage] = useState(0);
@@ -138,7 +137,7 @@ export function OnboardingScreen({ navigation }: Props) {
         <Button
           label="I Already Have an Account"
           variant="outline"
-          onPress={goHome}
+          onPress={() => navigation.navigate('Login')}
         />
       </View>
 
